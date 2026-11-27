@@ -82,8 +82,10 @@ dependencies {
     implementation(libs.dotsindicator) {
         exclude("androidx.activity", "activity-compose")
         exclude("androidx.compose")
-        exclude("androidx.compose.ui")
+        exclude("androidx.compose.foundation")
         exclude("androidx.compose.material3")
+        exclude("androidx.compose.runtime")
+        exclude("androidx.compose.ui")
         exclude("androidx.core")
     }
     implementation(libs.hellocharts)
