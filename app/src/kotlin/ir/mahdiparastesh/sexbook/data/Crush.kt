@@ -306,7 +306,8 @@ class Crush(
         private val now: Long = if (by == SORT_BY_HOTNESS) NumberUtils.now() else -1L
 
         constructor(c: Sexbook, spByKey: String, spAscKey: String) : this(
-            c, c.sp.getInt(spByKey, 0), c.sp.getBoolean(spAscKey, true)
+            c, c.sp.getInt(spByKey, 0),
+            c.sp.getBoolean(spAscKey, true)
         )
 
         override fun compare(aa: String, bb: String): Int {

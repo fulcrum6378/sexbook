@@ -34,6 +34,7 @@ android {
         java.directories += "src/java"
         kotlin.directories += "src/kotlin"
         res.directories += "src/res"
+        assets.directories += "../web"
     }
 
     compileOptions {
@@ -90,4 +91,5 @@ dependencies {
     }
     implementation(libs.hellocharts)
     implementation(libs.mcdtp)
+    implementation(libs.nanohttpd)
 }

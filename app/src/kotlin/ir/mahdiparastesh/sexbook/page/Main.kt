@@ -42,6 +42,7 @@ import ir.mahdiparastesh.sexbook.base.Lister
 import ir.mahdiparastesh.sexbook.ctrl.DataControls
 import ir.mahdiparastesh.sexbook.ctrl.Exporter
 import ir.mahdiparastesh.sexbook.ctrl.NotificationActions
+import ir.mahdiparastesh.sexbook.ctrl.Server
 import ir.mahdiparastesh.sexbook.ctrl.Summary
 import ir.mahdiparastesh.sexbook.data.Crush
 import ir.mahdiparastesh.sexbook.data.Report
@@ -253,6 +254,10 @@ class Main : BaseActivity(), NavigationView.OnNavigationItemSelectedListener,
 
             R.id.momDataControls -> DataControls.create(this)
             R.id.momSettings -> goTo(Settings::class)
+            R.id.momServer ->
+                startService(Intent(this, Server::class.java).apply {
+                    if (Server.active) action = Server.ACTION_STOP
+                })
             R.id.momHelp -> HelpDialog.create(
                 this, R.string.pageSexHelp
             )

@@ -271,6 +271,7 @@
     <string name="closeMenu">Close menu</string>
     <string name="toExit">Double tap to exit&#8230;</string>
     <string name="momSettings">Settings</string>
+    <string name="momServer">Server</string>
     <string name="pageSexHelp">
         This is the page where you keep track of your <b>sexual activities</b>.\n\n
 
@@ -420,6 +421,19 @@
     <string name="stTruncateSure">
         Are you sure you want to remove all your personal data,
         including all encounters, people, places and estimations?
+    </string>
+
+    <!-- Server -->
+    <string name="ntfServerTitle">Local Server</string>
+    <string name="ntfServerDesc">
+        Serves a local website using which you can use Sexbook from another device.
+    </string>
+    <string name="ntfServer">Serving on your local network&#8230;</string>
+    <string name="ntfServerBrowse">Browse</string>
+    <string name="ntfServerStop">Stop</string>
+    <string name="ntfServerNoNetwork">No networks detected.</string>
+    <string name="ntfServerNoHostAddress">
+        Cannot create a local server. Disable any VPNs if exist.
     </string>
 
 

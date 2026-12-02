@@ -16,6 +16,7 @@ gson = "2.15.0"
 dotsIndicator = "5.1.2"
 helloCharts = "2.8.5"
 mcdtp = "3.3"
+nanoHttpd = "2.3.1"  # final
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -39,5 +40,6 @@ gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
 dotsindicator = { group = "com.tbuonomo", name = "dotsindicator", version.ref = "dotsIndicator" }
 hellocharts = { group = "ir.mahdiparastesh", name = "hellocharts", version.ref = "helloCharts" }
 mcdtp = { group = "ir.mahdiparastesh", name = "mcdtp", version.ref = "mcdtp" }
+nanohttpd = { group = "org.nanohttpd", name = "nanohttpd", version.ref = "nanoHttpd" }
 
 # never rely on the material library to include the libraries you need.

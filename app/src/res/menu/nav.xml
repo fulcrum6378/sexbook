@@ -58,6 +58,10 @@
             android:icon="@drawable/settings"
             android:title="@string/momSettings" />
         <item
+            android:id="@+id/momServer"
+            android:icon="@drawable/server"
+            android:title="@string/momServer" />
+        <item
             android:id="@+id/momHelp"
             android:icon="@drawable/help"
             android:title="@string/help" />
