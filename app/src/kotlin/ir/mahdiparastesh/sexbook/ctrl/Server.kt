@@ -14,6 +14,7 @@ import android.os.IBinder
 import android.widget.Toast
 import androidx.annotation.WorkerThread
 import androidx.core.net.toUri
+import com.google.gson.Gson
 import fi.iki.elonen.NanoHTTPD
 import ir.mahdiparastesh.sexbook.BuildConfig
 import ir.mahdiparastesh.sexbook.R
@@ -36,6 +37,7 @@ class Server : Service() {
         private const val NTF_CHANNEL_ID = "serve"
         private const val NTF_ID = 847
         const val ACTION_STOP = "stop"
+        const val PAGE_LENGTH = 20
         var active = false
     }
 
@@ -234,17 +236,16 @@ class Server : Service() {
 
             /* ---------- BEGINNING OF THE API ---------- */
 
-            /*newFixedLengthResponse(
+            "/report" -> {  // "page=?"
+                val page = session.parameters!!["page"]!![0].toInt()
+                newFixedLengthResponse(
                     Response.Status.OK,
                     "application/json",
-                    "{" +
-                            "\"monthNames\":[" + monthNames + "]," +
-                            "\"numerals\":" + numerals + "," +
-                            "\"thisYear\":${c.todayDate[ChronoField.YEAR]}," +
-                            "\"thisMonth\":${c.todayDate[ChronoField.MONTH_OF_YEAR]}," +
-                            "\"thisDay\":${c.todayDate[ChronoField.DAY_OF_MONTH]}," +
-                            "\"emojis\":[${Emojis.list.joinToString { "\"$it\"" }}]" +
-                            "}"*/
+                    Gson().toJson(
+                        c.dao.rGetLazy(PAGE_LENGTH, (PAGE_LENGTH * page).toLong())
+                    )
+                )
+            }
 
             /* ---------- END OF THE API ---------- */
 

@@ -37,8 +37,6 @@
 
 ### 💻 Web App
 
-> The Desktop version should have a different UI with editor panels.
-
 ## ❔ Problems
 
 > If we set date ranges for each MultiChartActivity, they will clash with the date range in Settings.

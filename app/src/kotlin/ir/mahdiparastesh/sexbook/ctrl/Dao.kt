@@ -19,6 +19,9 @@ interface Dao {
     @Query("SELECT * FROM Report")
     suspend fun rGetAll(): List<Report>
 
+    @Query("SELECT * FROM Report ORDER BY time ASC LIMIT :limit OFFSET :offset")
+    fun rGetLazy(limit: Int, offset: Long): List<Report>
+
     @Query("SELECT * FROM Report WHERE place = :place")
     suspend fun rGetByPlace(place: Long): List<Report>
 

@@ -155,7 +155,7 @@ class Report(
         0L, null, 1, -1L, null, true, true
     )*/
 
-    override fun equals(other: Any?): Boolean = if (other !is Report) false else id == other.id
+    override fun equals(other: Any?): Boolean = other is Report && id == other.id
     override fun hashCode(): Int = id.hashCode()
 
     fun analyse() {
@@ -218,10 +218,8 @@ class Report(
         fun title(c: Sexbook) =
             "${McdtpUtils.localSymbols(c, c.calType()).months[month]} $year : {${map.size}}"
 
-        override operator fun equals(other: Any?): Boolean {
-            if (other == null || other !is Filter) return false
-            return year == other.year && month == other.month
-        }
+        override operator fun equals(other: Any?): Boolean =
+            !(other == null || other !is Filter) && year == other.year && month == other.month
 
         override fun hashCode(): Int {
             var result = year

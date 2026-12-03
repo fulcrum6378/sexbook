@@ -10,7 +10,7 @@ import androidx.sqlite.db.SupportSQLiteQueryBuilder
 import ir.mahdiparastesh.sexbook.Sexbook
 
 /**
- * An API ([ContentProvider]) for other apps to read and/or write data in [Sexbook].
+ * An API ([ContentProvider]) for other apps to read and/or write data in [Sexbook]
  */
 class Provider : ContentProvider() {
     private lateinit var c: Sexbook
